@@ -12,6 +12,16 @@ A React (Vite + React Router) conversion of the original static HTML/CSS/JS
 - FAQ (`/faq`)
 - Privacy (`/privacy`)
 - Terms (`/terms`)
+<<<<<<< HEAD
+=======
+- Track Policy (`/policy-lookup`) — public lookup tool, see below
+
+### Account area (after login)
+- Dashboard (`/dashboard`)
+- My Policies (`/dashboard/policies`)
+- Claim History (`/dashboard/claims`)
+- Profile (`/dashboard/profile`)
+>>>>>>> bb358884608813b113bafbc2fc0017a924ae7890
 
 ## Features (ported from the original site)
 - Shared responsive navbar with mobile hamburger menu
@@ -23,6 +33,23 @@ A React (Vite + React Router) conversion of the original static HTML/CSS/JS
 - Contact form with live character counter + validation + success message
 - FAQ accordion
 - Scroll-to-top button
+<<<<<<< HEAD
+=======
+- Mock login (any email/password ≥6 chars works). Once logged in, the navbar
+  switches to an account link + Logout, and a protected `/dashboard` area
+  unlocks with:
+  - **Dashboard** — summary cards (active policies, pending/resolved claims, member since) + quick actions
+  - **My Policies** — table of mock policies
+  - **Claim History** — table of claims; filing a claim on the public Claims
+    page while logged in adds a new "Pending" entry here automatically
+  - **Profile** — edit name/email/phone
+  - All account data is mocked and persisted to `localStorage` (no real backend)
+- **Track Policy** (`/policy-lookup`) — public tool, no login required. Enter a
+  policy number to see monthly premium, total amount paid, sum insured,
+  amount already claimed, and how much can still be claimed. Backed by a
+  small mock dataset in `src/data/policyLookupData.js` — sample numbers:
+  `POL-100234`, `POL-100587`, `POL-100912`, `POL-200145`, `POL-200378`, `POL-200556`
+>>>>>>> bb358884608813b113bafbc2fc0017a924ae7890
 
 ## Getting Started
 
@@ -47,8 +74,14 @@ src/
   assets/images/      Images copied from the original site
   components/         Shared UI: Navbar, Footer, LoginModal, ScrollTop,
                        Layout, HeroSlider, Counter
+<<<<<<< HEAD
   context/             ThemeContext (dark mode)
   pages/               One component per route
+=======
+  context/             ThemeContext (dark mode), AuthContext (mock auth + account data)
+  pages/               One component per public route
+  pages/account/        Dashboard, My Policies, Claim History, Profile
+>>>>>>> bb358884608813b113bafbc2fc0017a924ae7890
   styles/              Original CSS files, imported via styles/main.css
   App.jsx              Route definitions
   main.jsx             App entry point

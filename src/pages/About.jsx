@@ -70,5 +70,8 @@ export default function About() {
     </>
   );
 }
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> bb358884608813b113bafbc2fc0017a924ae7890

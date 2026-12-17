@@ -1,9 +1,18 @@
 import { useRef, useState } from 'react';
+<<<<<<< HEAD
+=======
+import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+>>>>>>> bb358884608813b113bafbc2fc0017a924ae7890
 
 export default function Claims() {
   const formRef = useRef(null);
   const [fileName, setFileName] = useState('No file selected');
   const [success, setSuccess] = useState(false);
+<<<<<<< HEAD
+=======
+  const { user, addClaim } = useAuth();
+>>>>>>> bb358884608813b113bafbc2fc0017a924ae7890
 
   const handleFileChange = (e) => {
     const files = e.target.files;
@@ -12,6 +21,13 @@ export default function Claims() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+<<<<<<< HEAD
+=======
+    if (user) {
+      const type = formRef.current?.type?.value || 'General';
+      addClaim({ type });
+    }
+>>>>>>> bb358884608813b113bafbc2fc0017a924ae7890
     setSuccess(true);
     formRef.current?.reset();
     setFileName('No file selected');
@@ -23,6 +39,12 @@ export default function Claims() {
         <div className="container">
           <h1>File a Claim</h1>
           <p>Submit your claim request quickly and securely.</p>
+<<<<<<< HEAD
+=======
+          <p>
+            Not sure how much you can claim? <Link to="/policy-lookup">Check your policy details</Link> first.
+          </p>
+>>>>>>> bb358884608813b113bafbc2fc0017a924ae7890
         </div>
       </section>
 

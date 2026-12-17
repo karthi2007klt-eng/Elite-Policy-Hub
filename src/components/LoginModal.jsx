@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+<<<<<<< HEAD
 
 export default function LoginModal({ open, onClose }) {
   const [email, setEmail] = useState('');
@@ -12,6 +13,20 @@ export default function LoginModal({ open, onClose }) {
     localStorage.setItem('isLoggedIn', 'true');
     localStorage.setItem('username', username);
     onClose();
+=======
+import { useAuth } from '../context/AuthContext';
+
+export default function LoginModal({ open, onClose }) {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const [email, setEmail] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    login(email);
+    onClose();
+    setEmail('');
+>>>>>>> bb358884608813b113bafbc2fc0017a924ae7890
     navigate('/dashboard');
   };
 
